@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import PLONE_FIXTURE
@@ -23,7 +22,7 @@ class StandardLayer(PloneSandboxLayer):
     defaultBases = (PLONE_FIXTURE,)
 
     def setUpZope(self, app, configurationContext):
-        super(StandardLayer, self).setUpZope(app, configurationContext)
+        super().setUpZope(app, configurationContext)
         if HAS_PACT:
             # prepare installing plone.app.contenttypes
             z2.installProduct(app, 'Products.DateRecurringIndex')
@@ -31,7 +30,7 @@ class StandardLayer(PloneSandboxLayer):
             self.loadZCML(package=plone.app.contenttypes)
 
     def setUpPloneSite(self, portal):
-        super(StandardLayer, self).setUpPloneSite(portal)
+        super().setUpPloneSite(portal)
         if HAS_PACT:
             # Install into Plone site using portal_setup
             applyProfile(portal, 'plone.app.contenttypes:default')
@@ -47,7 +46,7 @@ class ExperimentalLayer(StandardLayer):
     defaultBases = (STANDARD_FIXTURE,)
 
     def setUpZope(self, app, configurationContext):
-        super(ExperimentalLayer, self).setUpZope(app, configurationContext)
+        super().setUpZope(app, configurationContext)
         # Load ZCML
         import experimental.publishtraverse
         self.loadZCML(package=experimental.publishtraverse)

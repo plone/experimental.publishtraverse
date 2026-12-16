@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import os
 import string
 import unittest
@@ -44,7 +43,7 @@ class TestHelperFunctions(unittest.TestCase):
                 value = trans(value)
                 os.environ[name] = value
                 self.assertTrue(be(name, False),
-                                '{0} should be True'.format(value))
+                                f'{value} should be True')
 
         # All others are False.
         for value in ('false', 'f', '0', 'no', 'n',
@@ -53,7 +52,7 @@ class TestHelperFunctions(unittest.TestCase):
                 value = trans(value)
                 os.environ[name] = value
                 self.assertFalse(be(name, True),
-                                 '{0} should be False'.format(value))
+                                 f'{value} should be False')
 
         # cleanup
         del os.environ[name]

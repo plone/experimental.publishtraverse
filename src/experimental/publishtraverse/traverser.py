@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import logging
 import os
 import types
@@ -51,7 +50,7 @@ else:
 
 # Should we allow publishing anyway if object is only accessible for some
 # roles?  Default: yes.
-ALLOWED_ROLES = set(['Manager', 'Site Administrator'])
+ALLOWED_ROLES = {'Manager', 'Site Administrator'}
 ACCEPT_IF_ONLY_FOR_ADMINS = boolean_from_env(
     'EXPERIMENTAL_PUBLISH_TRAVERSE_ACCEPT_IF_ONLY_FOR_ADMINS', True)
 if ACCEPT_IF_ONLY_FOR_ADMINS:
@@ -113,8 +112,7 @@ class StrictPublishTraverse(DefaultPublishTraverse):
         # that are traversed to.  Note that if name is not found, we do not end
         # up here.
         # Get the original value.
-        obj, default_path = super(
-            StrictPublishTraverse, self).browserDefault(request)
+        obj, default_path = super().browserDefault(request)
         # Ignore some names for now, to avoid spamming the log for boring
         # stuff, which can crowd out the interesting stuff.  If there is a dot
         # in the name, we know it cannot be a function or method name, so we

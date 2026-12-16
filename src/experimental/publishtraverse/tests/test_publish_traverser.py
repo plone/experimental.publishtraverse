@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from DateTime import DateTime
 from experimental.publishtraverse import testing
 from plone import api
