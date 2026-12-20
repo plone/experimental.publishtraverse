@@ -2,7 +2,6 @@ import logging
 import os
 import types
 
-
 try:
     from repoze.zope2.publishtraverse import DefaultPublishTraverse
 except ImportError:

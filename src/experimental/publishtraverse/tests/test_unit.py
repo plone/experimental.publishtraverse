@@ -9,6 +9,7 @@ class TestHelperFunctions(unittest.TestCase):
 
     def test_allow_object(self):
         from experimental.publishtraverse.traverser import allow_object
+
         # This should be True if we pass in Manager and/or Site Administrator,
         # and False if we pass in anything else.
         self.assertTrue(allow_object(['Manager']))
@@ -28,8 +29,7 @@ class TestHelperFunctions(unittest.TestCase):
         self.assertFalse(allow_object(1))
 
     def test_boolean_from_env(self):
-        from experimental.publishtraverse.traverser import (
-            boolean_from_env as be)
+        from experimental.publishtraverse.traverser import boolean_from_env as be
         self.assertFalse(be('no such variable', False))
         self.assertTrue(be('no such variable', True))
 
