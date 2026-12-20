@@ -4,8 +4,6 @@
 [build-system]
 requires = ["setuptools>=68.2,<82", "wheel"]
 
-
-
 ##
 # Add extra configuration options in .meta.toml:
 #  [pyproject]
@@ -13,6 +11,57 @@ requires = ["setuptools>=68.2,<82", "wheel"]
 #  extra_configuration
 #  """
 ##
+
+# START-MARKER-MANUAL-CONFIG
+# Anything from here until END-MARKER-MANUAL-CONFIG
+# will be kept by plone.meta
+
+[project]
+name = "experimental.publishtraverse"
+version = "1.1.1.dev0"
+description = "Experimental PublishTraverse implementation."
+classifiers = [
+    "Environment :: Web Environment",
+    "Framework :: Plone",
+    "Framework :: Plone :: 4.3",
+    "Framework :: Plone :: 5.0",
+    "Framework :: Plone :: 5.1",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 2.6",
+    "Programming Language :: Python :: 2.7",
+]
+license = "GPL-2.0-only"
+dynamic = ["readme"]
+authors = [
+    {name = "Maurits van Rees",email = "maurits@vanrees.org"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "plone-developers@lists.sourceforge.net"},
+]
+dependencies = [
+    "Plone",
+]
+keywords = ["Python", "Plone"]
+requires-python = ">=3.10"
+
+[project.entry-points."plone.autoinclude.plugin"]
+target = "plone"
+
+[project.optional-dependencies]
+test = [
+    "plone.api",
+    "plone.app.testing",
+]
+
+[project.urls]
+Source = "https://github.com/plone/experimental.publishtraverse"
+Issues = "https://github.com/plone/experimental.publishtraverse/issues"
+Changelog = "https://github.com/plone/experimental.publishtraverse/blob/master/CHANGES.rst"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CONTRIBUTORS.rst", "CHANGES.rst"]}
+# END-MARKER-MANUAL-CONFIG
 
 [tool.isort]
 profile = "plone"
