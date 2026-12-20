@@ -4,14 +4,6 @@
 [build-system]
 requires = ["setuptools>=68.2,<82", "wheel"]
 
-##
-# Add extra configuration options in .meta.toml:
-#  [pyproject]
-#  towncrier_extra_lines = """
-#  extra_configuration
-#  """
-##
-
 # START-MARKER-MANUAL-CONFIG
 # Anything from here until END-MARKER-MANUAL-CONFIG
 # will be kept by plone.meta
@@ -28,8 +20,11 @@ classifiers = [
     "Framework :: Plone :: 5.1",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 2.6",
-    "Programming Language :: Python :: 2.7",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 license = "GPL-2.0-only"
 dynamic = ["readme"]
@@ -43,7 +38,7 @@ dependencies = [
     "Plone",
 ]
 keywords = ["Python", "Plone"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [project.entry-points."plone.autoinclude.plugin"]
 target = "plone"
@@ -63,6 +58,14 @@ Changelog = "https://github.com/plone/experimental.publishtraverse/blob/master/C
 readme = {file = ["README.rst", "CONTRIBUTORS.rst", "CHANGES.rst"]}
 # END-MARKER-MANUAL-CONFIG
 
+##
+# Add extra configuration options in .meta.toml:
+#  [pyproject]
+#  towncrier_extra_lines = """
+#  extra_configuration
+#  """
+##
+
 [tool.isort]
 profile = "plone"
 
@@ -75,7 +78,7 @@ profile = "plone"
 ##
 
 [tool.black]
-target-version = ["py39"]
+target-version = ["py311"]
 
 ##
 # Add extra configuration options in .meta.toml:
@@ -86,7 +89,7 @@ target-version = ["py39"]
 ##
 
 [tool.codespell]
-ignore-words-list = "discreet,assertin,thet,"
+ignore-words-list = "discreet,assertin,thet,tru"
 skip = "*.po,"
 ##
 # Add extra configuration options in .meta.toml:

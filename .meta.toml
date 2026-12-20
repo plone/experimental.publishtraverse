@@ -4,3 +4,9 @@
 [meta]
 template = "default"
 commit-id = "2.14.0"
+
+[tox]
+test_matrix = {"6.2" = ["*"], "6.3" = ["*"]}
+
+[pyproject]
+codespell_ignores = "tru"
