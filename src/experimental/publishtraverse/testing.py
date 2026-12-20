@@ -1,17 +1,16 @@
+from importlib.metadata import distribution
+from importlib.metadata import PackageNotFoundError
 from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import PLONE_FIXTURE
 from plone.app.testing import PloneSandboxLayer
 from plone.testing import z2
 
-import pkg_resources
-
 try:
-    pkg_resources.get_distribution("plone.app.contenttypes")
-except pkg_resources.DistributionNotFound:
-    HAS_PACT = False
-else:
+    distribution("plone.app.contenttypes")
     HAS_PACT = True
+except PackageNotFoundError:
+    HAS_PACT = False
 
 
 class StandardLayer(PloneSandboxLayer):
