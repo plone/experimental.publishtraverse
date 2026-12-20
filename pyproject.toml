@@ -2,7 +2,7 @@
 # https://github.com/plone/meta/tree/2.x/src/plone/meta/default
 # See the inline comments on how to expand/tweak this configuration file
 [build-system]
-requires = ["setuptools>=68.2,<82", "wheel"]
+requires = ["setuptools>=68.2,<83", "wheel"]
 
 # START-MARKER-MANUAL-CONFIG
 # Anything from here until END-MARKER-MANUAL-CONFIG
@@ -60,6 +60,42 @@ Changelog = "https://github.com/plone/experimental.publishtraverse/blob/master/C
 [tool.setuptools.dynamic]
 readme = {file = ["README.rst", "CONTRIBUTORS.rst", "CHANGES.rst"]}
 # END-MARKER-MANUAL-CONFIG
+
+[tool.towncrier]
+directory = "news/"
+filename = "CHANGES.rst"
+title_format = "{version} ({project_date})"
+underlines = ["-", ""]
+
+[[tool.towncrier.type]]
+directory = "breaking"
+name = "Breaking changes:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "feature"
+name = "New features:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "bugfix"
+name = "Bug fixes:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "internal"
+name = "Internal:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "documentation"
+name = "Documentation:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "tests"
+name = "Tests:"
+showcontent = true
 
 ##
 # Add extra configuration options in .meta.toml:
