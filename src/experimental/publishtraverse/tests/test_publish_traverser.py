@@ -20,31 +20,31 @@ class TestStandard(unittest.TestCase):
     layer = testing.STANDARD_FUNCTIONAL_TESTING
 
     def test_zopetime(self):
-        app = self.layer['app']
+        app = self.layer["app"]
         browser = Browser(app)
         browser.handleErrors = False
-        browser.open(app.absolute_url() + '/ZopeTime')
+        browser.open(app.absolute_url() + "/ZopeTime")
         # It simply gets displayed.
         self.assertTrue(browser.contents.startswith(str(DateTime().year())))
 
     def test_publish_success(self):
         # Test a few locations that definitely need to remain publishable.
-        portal = self.layer['portal']
-        setRoles(portal, TEST_USER_ID, ['Manager'])
-        api.content.create(container=portal, type='Folder', id='folder')
-        api.content.create(container=portal, type='Document', id='page')
+        portal = self.layer["portal"]
+        setRoles(portal, TEST_USER_ID, ["Manager"])
+        api.content.create(container=portal, type="Folder", id="folder")
+        api.content.create(container=portal, type="Document", id="page")
         folder = portal.folder
         page = portal.page
         logout()
         transaction.commit()
 
-        app = self.layer['app']
+        app = self.layer["app"]
         browser = Browser(app)
         browser.handleErrors = False
-        methods = ('', 'view')
+        methods = ("", "view")
         for method in methods:
             for obj in (portal, folder, page):
-                browser.open(obj.absolute_url() + '/' + method)
+                browser.open(obj.absolute_url() + "/" + method)
 
 
 class TestExperimental(TestStandard):
@@ -57,12 +57,9 @@ class TestExperimental(TestStandard):
     layer = testing.EXPERIMENTAL_FUNCTIONAL_TESTING
 
     def test_zopetime(self):
-        app = self.layer['app']
+        app = self.layer["app"]
         browser = Browser(app)
         browser.handleErrors = False
         # There is nothing wrong with publishing ZopeTime,
         # but no security is checked, so we disallow it.
-        self.assertRaises(
-            NotFound,
-            browser.open,
-            app.absolute_url() + '/ZopeTime')
+        self.assertRaises(NotFound, browser.open, app.absolute_url() + "/ZopeTime")

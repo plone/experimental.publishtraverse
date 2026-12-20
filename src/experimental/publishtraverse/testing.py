@@ -7,7 +7,7 @@ from plone.testing import z2
 import pkg_resources
 
 try:
-    pkg_resources.get_distribution('plone.app.contenttypes')
+    pkg_resources.get_distribution("plone.app.contenttypes")
 except pkg_resources.DistributionNotFound:
     HAS_PACT = False
 else:
@@ -24,21 +24,22 @@ class StandardLayer(PloneSandboxLayer):
         super().setUpZope(app, configurationContext)
         if HAS_PACT:
             # prepare installing plone.app.contenttypes
-            z2.installProduct(app, 'Products.DateRecurringIndex')
+            z2.installProduct(app, "Products.DateRecurringIndex")
             import plone.app.contenttypes
+
             self.loadZCML(package=plone.app.contenttypes)
 
     def setUpPloneSite(self, portal):
         super().setUpPloneSite(portal)
         if HAS_PACT:
             # Install into Plone site using portal_setup
-            applyProfile(portal, 'plone.app.contenttypes:default')
+            applyProfile(portal, "plone.app.contenttypes:default")
 
 
 STANDARD_FIXTURE = StandardLayer()
 STANDARD_FUNCTIONAL_TESTING = FunctionalTesting(
-    bases=(STANDARD_FIXTURE,),
-    name='StandardTesting:Functional')
+    bases=(STANDARD_FIXTURE,), name="StandardTesting:Functional"
+)
 
 
 class ExperimentalLayer(StandardLayer):
@@ -48,10 +49,11 @@ class ExperimentalLayer(StandardLayer):
         super().setUpZope(app, configurationContext)
         # Load ZCML
         import experimental.publishtraverse
+
         self.loadZCML(package=experimental.publishtraverse)
 
 
 EXPERIMENTAL_FIXTURE = ExperimentalLayer()
 EXPERIMENTAL_FUNCTIONAL_TESTING = FunctionalTesting(
-    bases=(EXPERIMENTAL_FIXTURE,),
-    name='ExperimentalTesting:Functional')
+    bases=(EXPERIMENTAL_FIXTURE,), name="ExperimentalTesting:Functional"
+)

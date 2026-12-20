@@ -11,12 +11,14 @@ except ImportError:
 try:
     from AccessControl.ZopeSecurityPolicy import getRoles  # noqa P001
 except ImportError:
-    def getRoles(container, name, value, default):
-        return getattr(value, '__roles__', default)
 
-logger = logging.getLogger('experimental.publishtraverse')
+    def getRoles(container, name, value, default):
+        return getattr(value, "__roles__", default)
+
+
+logger = logging.getLogger("experimental.publishtraverse")
 _marker = object()
-TRUE_VALUES = ('true', 't', '1', 'yes', 'y')
+TRUE_VALUES = ("true", "t", "1", "yes", "y")
 
 
 def boolean_from_env(name, default):
@@ -27,37 +29,39 @@ def boolean_from_env(name, default):
         return default
     return value.lower() in TRUE_VALUES
 
+
 # Should we only warn, instead of fail?  Default: no.
-ONLY_WARN = boolean_from_env('EXPERIMENTAL_PUBLISH_TRAVERSE_ONLY_WARN', False)
+ONLY_WARN = boolean_from_env("EXPERIMENTAL_PUBLISH_TRAVERSE_ONLY_WARN", False)
 if ONLY_WARN:
-    logger.info('Will only warn about possible problems.')
+    logger.info("Will only warn about possible problems.")
 else:
-    logger.info('Will forbid access in case of problems.')
+    logger.info("Will forbid access in case of problems.")
 
 # Known names that we can ignore.
 KNOWN_NAMES = [
-    'index_html',
+    "index_html",
 ]
 # Should we accept known names?  Default: yes.
 ACCEPT_KNOWN_NAMES = boolean_from_env(
-    'EXPERIMENTAL_PUBLISH_TRAVERSE_ACCEPT_KNOWN_NAMES', True)
+    "EXPERIMENTAL_PUBLISH_TRAVERSE_ACCEPT_KNOWN_NAMES", True
+)
 if ACCEPT_KNOWN_NAMES:
-    logger.info('Will accept known names: %r.', KNOWN_NAMES)
+    logger.info("Will accept known names: %r.", KNOWN_NAMES)
 else:
     KNOWN_NAMES = []
-    logger.info('Will not accept known names.')
+    logger.info("Will not accept known names.")
 
 # Should we allow publishing anyway if object is only accessible for some
 # roles?  Default: yes.
-ALLOWED_ROLES = {'Manager', 'Site Administrator'}
+ALLOWED_ROLES = {"Manager", "Site Administrator"}
 ACCEPT_IF_ONLY_FOR_ADMINS = boolean_from_env(
-    'EXPERIMENTAL_PUBLISH_TRAVERSE_ACCEPT_IF_ONLY_FOR_ADMINS', True)
+    "EXPERIMENTAL_PUBLISH_TRAVERSE_ACCEPT_IF_ONLY_FOR_ADMINS", True
+)
 if ACCEPT_IF_ONLY_FOR_ADMINS:
-    logger.info('Will accept if object is only for these roles: %r.',
-                ALLOWED_ROLES)
+    logger.info("Will accept if object is only for these roles: %r.", ALLOWED_ROLES)
 else:
     ALLOWED_ROLES = []
-    logger.info('Will not accept even if only for admins.')
+    logger.info("Will not accept even if only for admins.")
 
 
 def allow_object(roles):
@@ -85,25 +89,24 @@ def check_security(context, name, value, request):
         # so we cannot do permission checks ourselves.
         roles = getRoles(context, None, context, None)
         if allow_object(roles):
-            logger.debug('Allowing admin-only access to %s', name)
+            logger.debug("Allowing admin-only access to %s", name)
         else:
             roles = None
     if not roles:
         # Note: I don't know if if matters if roles is None or an empty list or
         # an empty string.
-        URL = request['URL']
+        URL = request["URL"]
         if not ONLY_WARN:
-            logger.error('Refusing to publish object without roles at %s', URL)
+            logger.error("Refusing to publish object without roles at %s", URL)
             return request.response.forbiddenError(name)
-        logger.warn('The object at %s has no roles.', URL)
+        logger.warn("The object at %s has no roles.", URL)
     else:
-        logger.debug('__roles__ for %s: %s', name, roles)
+        logger.debug("__roles__ for %s: %s", name, roles)
     return value
 
 
 class StrictPublishTraverse(DefaultPublishTraverse):
-    """Override the default browser publisher to be stricter.
-    """
+    """Override the default browser publisher to be stricter."""
 
     def browserDefault(self, request):
         # This is only called when we are at the end of the path, which is
@@ -120,14 +123,15 @@ class StrictPublishTraverse(DefaultPublishTraverse):
             name = obj.__name__
         except AttributeError:
             # For example a BlobWrapper.
-            name = ''
-        if (name and name not in KNOWN_NAMES and '.' not in name):
+            name = ""
+        if name and name not in KNOWN_NAMES and "." not in name:
             logger.debug(
-                'Doing strict browserDefault check for name %r at url %s',
-                name, request['ACTUAL_URL'])
+                "Doing strict browserDefault check for name %r at url %s",
+                name,
+                request["ACTUAL_URL"],
+            )
             # We are only interested in methods and functions.
-            if (isinstance(obj, types.MethodType) or
-                    isinstance(obj, types.FunctionType)):
+            if isinstance(obj, types.MethodType) or isinstance(obj, types.FunctionType):
                 parent = request.PARENTS[-2]
                 # check_security might change the object to a forbidden
                 # response.
