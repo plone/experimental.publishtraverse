@@ -2,7 +2,8 @@
 
   <adapter
       factory=".traverser.StrictPublishTraverse"
-      for="* zope.publisher.interfaces.browser.IBrowserRequest"
+      for="*
+           zope.publisher.interfaces.browser.IBrowserRequest"
       />
 
 </configure>
