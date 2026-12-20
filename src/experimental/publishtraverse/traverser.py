@@ -1,20 +1,9 @@
+from AccessControl.ZopeSecurityPolicy import getRoles
+from ZPublisher.BaseRequest import DefaultPublishTraverse
+
 import logging
 import os
 import types
-
-try:
-    from repoze.zope2.publishtraverse import DefaultPublishTraverse
-except ImportError:
-    from ZPublisher.BaseRequest import DefaultPublishTraverse
-
-# This is from ZPublisher.BaseRequest:
-try:
-    from AccessControl.ZopeSecurityPolicy import getRoles  # noqa P001
-except ImportError:
-
-    def getRoles(container, name, value, default):
-        return getattr(value, "__roles__", default)
-
 
 logger = logging.getLogger("experimental.publishtraverse")
 _marker = object()

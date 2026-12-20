@@ -36,7 +36,7 @@ maintainers = [
     {name = "Plone Foundation and contributors",email = "plone-developers@lists.sourceforge.net"},
 ]
 dependencies = [
-    "Plone",
+    "Zope",
 ]
 keywords = ["Python", "Plone"]
 requires-python = ">=3.11"
@@ -47,7 +47,9 @@ target = "plone"
 [project.optional-dependencies]
 test = [
     "plone.api",
+    "plone.app.contenttypes",
     "plone.app.testing",
+    "plone.testing",
 ]
 
 [project.urls]
