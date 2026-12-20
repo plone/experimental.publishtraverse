@@ -1,5 +1,4 @@
 import os
-import string
 import unittest
 
 
@@ -38,15 +37,15 @@ class TestHelperFunctions(unittest.TestCase):
         # Only some values are read as True.
         # See TRUE_VALUES in traverser.py
         for value in ("true", "t", "1", "yes", "y"):
-            for trans in (string.lower, string.upper):
-                value = trans(value)
+            for func_name in ("lower", "upper"):
+                value = getattr(value, func_name)()
                 os.environ[name] = value
                 self.assertTrue(be(name, False), f"{value} should be True")
 
         # All others are False.
         for value in ("false", "f", "0", "no", "n", "hello", "ja", "tru", "yessir"):
-            for trans in (string.lower, string.upper):
-                value = trans(value)
+            for func_name in ("lower", "upper"):
+                value = getattr(value, func_name)()
                 os.environ[name] = value
                 self.assertFalse(be(name, True), f"{value} should be False")
 
