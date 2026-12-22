@@ -9,6 +9,20 @@
 
 <!-- towncrier release notes start -->
 
+## 2.0.0 (2026-12-22)
+
+
+### Breaking changes
+
+- Update for Plone 6.0-6.3 only, and require Python 3.9 or higher.  @gforcada 
+
+
+### Internal
+
+- Configure package with `plone.meta` @plone 
+- Move project metadata to `pyproject.toml` @gforcada 
+- Use PEP 420 namespace packages @gforcada 
+
 ## 1.1 (2016-11-17)
 
 New features:
