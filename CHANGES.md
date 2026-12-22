@@ -1,25 +1,15 @@
-Changelog
-=========
+# Changelog
 
+<!--
+   You should *NOT* be adding new change log entries to this file.
+   You should create a file in the news directory instead.
+   For helpful instructions, please see:
+   https://github.com/plone/plone.releaser/blob/master/ADD-A-NEWS-ITEM.rst
+-->
 
-1.1.1 (unreleased)
-------------------
+<!-- towncrier release notes start -->
 
-Breaking changes:
-
-- *add item here*
-
-New features:
-
-- *add item here*
-
-Bug fixes:
-
-- *add item here*
-
-
-1.1 (2016-11-17)
-----------------
+## 1.1 (2016-11-17)
 
 New features:
 
@@ -29,17 +19,15 @@ New features:
   You can turn this off by setting the new option
   ``EXPERIMENTAL_PUBLISH_TRAVERSE_ACCEPT_IF_ONLY_FOR_ADMINS``
   to false.
-  [maurits]
+  @mauritsvanrees
 
 Bug fixes:
 
 - Added ``test`` extra and improved code quality of package,
   with help of plone.app.codeanalysis.
-  [maurits]
+  @mauritsvanrees
 
 
-1.0 (2016-09-28)
-----------------
+## 1.0 (2016-09-28)
 
-- Initial release.
-  [maurits]
+- Initial release @mauritsvanrees

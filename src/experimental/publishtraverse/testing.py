@@ -1,19 +1,16 @@
-# -*- coding: utf-8 -*-
+from importlib.metadata import distribution
+from importlib.metadata import PackageNotFoundError
 from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import PLONE_FIXTURE
 from plone.app.testing import PloneSandboxLayer
 from plone.testing import z2
 
-import pkg_resources
-
-
 try:
-    pkg_resources.get_distribution('plone.app.contenttypes')
-except pkg_resources.DistributionNotFound:
-    HAS_PACT = False
-else:
+    distribution("plone.app.contenttypes")
     HAS_PACT = True
+except PackageNotFoundError:
+    HAS_PACT = False
 
 
 class StandardLayer(PloneSandboxLayer):
@@ -23,37 +20,39 @@ class StandardLayer(PloneSandboxLayer):
     defaultBases = (PLONE_FIXTURE,)
 
     def setUpZope(self, app, configurationContext):
-        super(StandardLayer, self).setUpZope(app, configurationContext)
+        super().setUpZope(app, configurationContext)
         if HAS_PACT:
             # prepare installing plone.app.contenttypes
-            z2.installProduct(app, 'Products.DateRecurringIndex')
+            z2.installProduct(app, "Products.DateRecurringIndex")
             import plone.app.contenttypes
+
             self.loadZCML(package=plone.app.contenttypes)
 
     def setUpPloneSite(self, portal):
-        super(StandardLayer, self).setUpPloneSite(portal)
+        super().setUpPloneSite(portal)
         if HAS_PACT:
             # Install into Plone site using portal_setup
-            applyProfile(portal, 'plone.app.contenttypes:default')
+            applyProfile(portal, "plone.app.contenttypes:default")
 
 
 STANDARD_FIXTURE = StandardLayer()
 STANDARD_FUNCTIONAL_TESTING = FunctionalTesting(
-    bases=(STANDARD_FIXTURE,),
-    name='StandardTesting:Functional')
+    bases=(STANDARD_FIXTURE,), name="StandardTesting:Functional"
+)
 
 
 class ExperimentalLayer(StandardLayer):
     defaultBases = (STANDARD_FIXTURE,)
 
     def setUpZope(self, app, configurationContext):
-        super(ExperimentalLayer, self).setUpZope(app, configurationContext)
+        super().setUpZope(app, configurationContext)
         # Load ZCML
         import experimental.publishtraverse
+
         self.loadZCML(package=experimental.publishtraverse)
 
 
 EXPERIMENTAL_FIXTURE = ExperimentalLayer()
 EXPERIMENTAL_FUNCTIONAL_TESTING = FunctionalTesting(
-    bases=(EXPERIMENTAL_FIXTURE,),
-    name='ExperimentalTesting:Functional')
+    bases=(EXPERIMENTAL_FIXTURE,), name="ExperimentalTesting:Functional"
+)
